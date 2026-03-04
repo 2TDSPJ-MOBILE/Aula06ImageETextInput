@@ -1,10 +1,45 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View,Image,TextInput,Button } from 'react-native';
+import { useState } from 'react';
+import RenderizarDados from "./components/RenderizarDados.jsx"
 
 export default function App() {
+  const[nomeAluno,setNomeAluno]=useState("")
+  const[emailAluno,setEmailAluno]=useState("")
+  const[mostrarDados,setMostrarDados]=useState(false)
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+      <Image 
+        source={require("./assets/fiaplogo.png")}
+        style={styles.image}
+      />
+      <TextInput 
+        placeholder='Digite seu nome'
+        style={styles.input}
+        maxLength={10}
+        autoCapitalize='words'
+        onChangeText={setNomeAluno}
+      />
+
+      {/* Text Input do E-mail*/}
+      <TextInput 
+        placeholder='Digite seu e-mail'
+        style={styles.input}
+        maxLength={30}
+        autoCapitalize='none'
+        onChangeText={setEmailAluno}
+      />
+    { /*Botão para enviar enviar o formulário */}
+    <Button 
+      title='Clique aqui para enviar'
+      onPress={()=>setMostrarDados(!mostrarDados)}
+    />
+
+    {mostrarDados&&<RenderizarDados nomeAluno={nomeAluno} eAluno={emailAluno}/>}
+
+   
+
       <StatusBar style="auto" />
     </View>
   );
@@ -15,6 +50,15 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#fff',
     alignItems: 'center',
-    justifyContent: 'center',
+    marginTop:200,
+    gap:10
   },
+  image:{
+    resizeMode:"center"
+  },
+  input:{
+    backgroundColor:"#ccc",
+    width:300,
+    borderRadius:10
+  }
 });
